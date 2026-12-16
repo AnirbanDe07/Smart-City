@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Guide on Traffic Rules</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="header.js"></script>
+  <link rel="icon" type="image/jpeg" href="images/smart_city.jpg" />
+  <script src="footer.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body,
+    html {
+      font-family: 'Inter', sans-serif;
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+      color: #fff;
+    }
+
+    .mainbody {
+      margin-top: 0;
+      padding-bottom: 50px;
+    }
+
+    .heading {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(236, 72, 153, 0.2));
+      padding: 50px 30px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .pageheading h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #a855f7, #ec4899, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+
+    .mainsection {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .mainrow {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    img {
+      height: 150px;
+      width: 200px;
+      margin-top: 10px;
+      border-radius: 20px;
+      object-fit: contain;
+      background: transparent;
+    }
+
+    .sign1,
+    .sign2,
+    .sign3,
+    .sign4,
+    .sign5 {
+      height: 260px;
+      width: 220px;
+      border-radius: 20px;
+      perspective: 1000px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .sign1:hover,
+    .sign2:hover,
+    .sign3:hover,
+    .sign4:hover,
+    .sign5:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 50px rgba(168, 85, 247, 0.2);
+    }
+
+    .sign1 .inner,
+    .sign2 .inner,
+    .sign3 .inner,
+    .sign4 .inner,
+    .sign5 .inner {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      transform-style: preserve-3d;
+      transition: transform 0.6s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sign1:hover .inner,
+    .sign2:hover .inner,
+    .sign3:hover .inner,
+    .sign4:hover .inner,
+    .sign5:hover .inner {
+      transform: rotateY(180deg);
+    }
+
+    .front,
+    .back {
+      position: absolute;
+      backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+    }
+
+    .back {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: white;
+      font-size: 16px;
+      font-weight: 500;
+      text-align: center;
+      padding: 25px;
+      transform: rotateY(180deg);
+      height: 220px;
+      width: 200px;
+    }
+
+    .back h4 {
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 30px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      margin-top: 50px;
+    }
+
+    footer p {
+      margin: 0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="header-container"></div>
+  <div class="mainbody">
+    <div class="heading">
+      <div class="pageheading">
+        <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="vertical-align: middle;"><path d="M20 10h-3V8.86c1.72-.45 3-2 3-3.86h-3V4c0-.55-.45-1-1-1H8c-.55 0-1 .45-1 1v1H4c0 1.86 1.28 3.41 3 3.86V10H4c-1.1 0-2 .9-2 2v9h8v-5c0-1.1.9-2 2-2s2 .9 2 2v5h8v-9c0-1.1-.9-2-2-2z"/></svg> Know the Rules,</h1>
+        <h1>Drive with Confidence!</h1>
+      </div>
+    </div>
+    <div class="mainsection">
+      <div class="mainrow">
+        <div class="sign1">
+          <div class="inner">
+            <div class="front">
+              <img src="images/stop.jpg" style="height: 170px; width: 140px;">
+            </div>
+            <div class="back">
+              <h4>STOP - Must come to a complete stop</h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign2">
+          <div class="inner">
+            <div class="front">
+              <img src="images/noentry.jpg" style="height: 120px; width: 120px;">
+            </div>
+            <div class="back">
+              <h4>NO ENTRY - Do not proceed beyond this point.</h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign3">
+          <div class="inner">
+            <div class="front">
+              <img src="images/noparking.jpg" style="height: 130px; width: 120px;">
+            </div>
+            <div class="back">
+              <h4>NO PARKING - Stopping or parking here is prohibited.</h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign4">
+          <div class="inner">
+            <div class="front">
+              <img src="images/nouturn.jpg" style="height: 130px; width: 120px;">
+            </div>
+            <div class="back">
+              <h4>NO U-TURN - Making a U-turn is prohibited</h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign5">
+          <div class="inner">
+            <div class="front">
+              <img src="images/speedlimit.jpg" style="height: 140px; width: 140px;">
+            </div>
+            <div class="back">
+              <h4>SPEED LIMIT - Do not exceed the maximum speed indicated on the sign</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mainrow">
+        <div class="sign1">
+          <div class="inner">
+            <div class="front">
+              <img src="images/nohorn.jpg" style="height: 130px; width: 150px;">
+            </div>
+            <div class="back">
+              <h4>NO HORN - Honking is prohibited in this area. Maintain a quiet zone</h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign2">
+          <div class="inner">
+            <div class="front">
+              <img src="images/trafficsignalahead.jpg" style="height: 110px; width: 140px;">
+            </div>
+            <div class="back">
+              <h4>TRAFFIC SIGNAL AHEAD - Be prepared to stop or proceed as per the traffic light signals</h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign3">
+          <div class="inner">
+            <div class="front">
+              <img src="images/norightturn.jpg" style="height: 120px; width: 110px;">
+            </div>
+            <div class="back">
+              <h4>NO RIGHT TURN - Turning right is prohibited at this location</h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign4">
+          <div class="inner">
+            <div class="front">
+              <img src="images/noleftturn.jpg" style="height: 140px; width: 130px;">
+            </div>
+            <div class="back">
+              <h4>NO LEFT TURN - Turning left is prohibited at this location</h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign5">
+          <div class="inner">
+            <div class="front">
+              <img src="images/nostraight.jpg" style="height: 140px; width: 130px;">
+            </div>
+            <div class="back">
+              <h4>NO STRAIGHT - Going straight is prohibited beyond this point</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mainrow">
+        <div class="sign1">
+          <div class="inner">
+            <div class="front">
+              <img src="images/noovertake.jpg" style="height: 150px; width: 140px;">
+            </div>
+            <div class="back">
+              <h4>NO OVERTAKE - Overtaking other vehicles is prohibited in this zone</h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign2">
+          <div class="inner">
+            <div class="front">
+              <img src="images/traintrack.png" style="height: 180px; width: 180px;">
+            </div>
+            <div class="back">
+              <h4>TRAIN TRACK AHEAD - Caution! Railway crossing ahead. Slow down and be prepared to stop</h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign3">
+          <div class="inner">
+            <div class="front">
+              <img src="images/pedestrain.png" style="height: 160px; width: 160px;">
+            </div>
+            <div class="back">
+              <h4>PEDESTRIAN CROSSING - Watch for pedestrians. Slow down and give way to people crossing the road</h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign4">
+          <div class="inner">
+            <div class="front">
+              <img src="images/narrowroad.jpg" style="height: 150px; width: 140px;">
+            </div>
+            <div class="back">
+              <h4>NARROW ROAD AHEAD - Road ahead becomes narrower. Drive cautiously and be prepared to adjust your speed
+              </h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign5">
+          <div class="inner">
+            <div class="front">
+              <img src="images/nohorn.jpg" style="height: 135px; width: 145px;">
+            </div>
+            <div class="back">
+              <h4>NO HORN - Silent zone, avoid honking</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mainrow">
+        <div class="sign1">
+          <div class="inner">
+            <div class="front">
+              <img src="images/cyclecrossing.png" style="height: 170px; width: 160px;">
+            </div>
+            <div class="back">
+              <h4>CYCLE CROSSING - Cyclists may be crossing the road ahead. Slow down and give way when necessary</h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign2">
+          <div class="inner">
+            <div class="front">
+              <img src="images/menatwork.png" style="height: 160px; width: 160px;">
+            </div>
+            <div class="back">
+              <h4>MEN AT WORK - Roadwork ahead. Drive cautiously and be prepared for possible detours or obstructions
+              </h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign3">
+          <div class="inner">
+            <div class="front">
+              <img src="images/rightreversebend.jpg" style="height: 180px; width: 160px;">
+            </div>
+            <div class="back">
+              <h4>REVERSE BEND - The road curves sharply to the right and then to the left. Reduce speed and proceed
+              </h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign4">
+          <div class="inner">
+            <div class="front">
+              <img src="images/oneway.jpg" style="height: 110px; width: 110px;">
+            </div>
+            <div class="back">
+              <h4>ONE WAY - Do not enter. Traffic flows only in the opposite direction</h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign5">
+          <div class="inner">
+            <div class="front">
+              <img src="images/seatbelt.jpg" style="height: 110px; width: 110px;">
+            </div>
+            <div class="back">
+              <h4>SEATBELT - Buckle up for safety. It’s the law and protects lives</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mainrow">
+        <div class="sign1">
+          <div class="inner">
+            <div class="front">
+              <img src="images/rightpinbend.jpg" style="height: 120px; width: 120px;">
+            </div>
+            <div class="back">
+              <h4>RIGHT PIN BEND - Sharp right turn ahead. Reduce speed and navigate carefully</h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign2">
+          <div class="inner">
+            <div class="front">
+              <img src="images/leftpinbend.jpg" style="height: 120px; width: 120px;">
+            </div>
+            <div class="back">
+              <h4>LEFT PIN BEND - Sharp left turn ahead. Reduce speed and navigate carefully</h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign3">
+          <div class="inner">
+            <div class="front">
+              <img src="images/allvehiclesprohibited.jpg" style="height: 130px; width: 120px;">
+            </div>
+            <div class="back">
+              <h4>ALL VEHICLES PROHIBITED - No entry for any type of vehicle beyond this point</h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign4">
+          <div class="inner">
+            <div class="front">
+              <img src="images/roundabout.png" style="height: 170px; width: 140px;">
+            </div>
+            <div class="back">
+              <h4>ROUNDABOUT AHEAD - Reduce speed and keep moving in a circular direction</h4>
+            </div>
+          </div>
+        </div>
+        <div class="sign5">
+          <div class="inner">
+            <div class="front">
+              <img src="images/narrowbridge.jpg" style="height: 130px; width: 120px;">
+            </div>
+            <div class="back">
+              <h4>NARROW BRIDGE AHEAD - Slow down and proceed with caution</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <p>&copy; 2025 Smart City Management. All rights reserved.</p>
+  </footer>
+
+</body>
+
+</html>

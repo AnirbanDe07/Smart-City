@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/jpeg" href="images/smart_city.jpg" />
+    <title>Urban Mobility</title>
+    <script src="header.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #22c55e;
+            --primary-light: #4ade80;
+            --secondary: #06b6d4;
+            --dark: #1a1a2e;
+            --darker: #0c0c0c;
+            --light: #fff;
+            --gray: rgba(255, 255, 255, 0.6);
+            --light-gray: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Modern header */
+        header {
+            background-color: var(--darker);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            margin-right: 10px;
+            color: var(--primary-light);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--light-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        /* Search section */
+        .search-section {
+            padding: 2rem 0;
+            background: linear-gradient(to right, var(--darker), var(--dark));
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .search-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+            margin-top: 1rem;
+        }
+
+        .search-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .location-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .input-group input {
+            width: 80%;
+            padding: 0.8rem 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.2s;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+        }
+
+        .search-button {
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .search-button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .search-button svg {
+            margin-left: 8px;
+        }
+
+        /* Results section */
+        .results-section {
+            padding: 2rem 0;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-button {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #fff;
+        }
+
+        .filter-button.active {
+            background: linear-gradient(135deg, #22c55e, #06b6d4);
+            color: white;
+            border-color: transparent;
+        }
+
+        .filter-button:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Ride cards */
+        .ride-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .ride-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .ride-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .ride-card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .ride-info {
+            flex: 1;
+        }
+
+        .ride-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+            color: #fff;
+        }
+
+        .ride-type {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .ride-card-body {
+            padding: 1.5rem;
+        }
+
+        .ride-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.3rem;
+        }
+
+        .detail-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .price {
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        .eta {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .eta svg {
+            margin-right: 5px;
+        }
+
+        .ride-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-tag {
+            background: rgba(255, 255, 255, 0.08);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-tag svg {
+            margin-right: 5px;
+        }
+
+        .ride-card-footer {
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        .book-button {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .book-button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .book-button svg {
+            margin-left: 8px;
+        }
+
+        /* Price comparison visualization */
+        .price-comparison {
+            margin-top: 1rem;
+            height: 6px;
+            background-color: var(--light-gray);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .price-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            border-radius: 3px;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .location-inputs {
+                grid-template-columns: 1fr;
+            }
+
+            .ride-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+            }
+
+            .filter-button {
+                white-space: nowrap;
+            }
+        }
+
+        /* Loading state */
+        .loading {
+            display: flex;
+            justify-content: center;
+            padding: 3rem;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(37, 99, 235, 0.1);
+            border-left-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state img {
+            max-width: 200px;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .empty-state p {
+            color: rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-container"></div>
+
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <h2 class="search-title"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="vertical-align: middle;"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg> Plan Your Journey</h2>
+                <div class="location-inputs">
+                    <div class="input-group">
+                        <label for="pickupInput">Pickup Location</label>
+                        <input type="text" id="pickupInput" placeholder="Enter your current location"
+                            value="Coimbatore Central">
+                    </div>
+                    <div class="input-group">
+                        <label for="dropInput">Drop Location</label>
+                        <input type="text" id="dropInput" placeholder="Where to?" value="Peelamedu">
+                    </div>
+                </div>
+                <div class="map-container">
+                    <!-- The map markers and route elements can be further styled/positioned if needed -->
+                    <div class="map-marker pickup"></div>
+                    <div class="map-marker dropoff"></div>
+                    <div class="map-route"></div>
+                </div>
+                <button class="search-button" id="searchButton">
+                    Find Optimal Rides
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M12 5L19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="results-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span>Available Ride Options</span>
+                <span class="result-count"></span>
+            </h2>
+            <div class="filters">
+                <button class="filter-button active">All</button>
+                <button class="filter-button">Economy</button>
+                <button class="filter-button">Premium</button>
+                <button class="filter-button">Bike</button>
+                <button class="filter-button">Shared</button>
+            </div>
+            <div class="ride-cards" id="rideCards">
+                <!-- Ride cards will be inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Separate dataset (30 rows) for rides with additional attributes.
+        const rideData = [
+            {
+                id: 1,
+                name: "Ola - Rahul Kumar",
+                type: "Standard Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Ola_Cabs_logo.svg",
+                price: 150,
+                eta: "5 min",
+                distance: "3 km",
+                carType: "Hyundai i20",
+                capacity: 3,
+                features: ["AC", "Standard"],
+                multiplier: 0.90,
+                pickup: "Coimbatore Central",
+                drop: "Peelamedu"
+            },
+            {
+                id: 2,
+                name: "Uber - Amit Singh",
+                type: "Premium Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/c/cc/Uber_logo_2018.svg",
+                price: 200,
+                eta: "7 min",
+                distance: "3.5 km",
+                carType: "Toyota Camry",
+                capacity: 2,
+                features: ["AC", "Premium"],
+                multiplier: 0.92,
+                pickup: "RS Puram",
+                drop: "Coimbatore Railway Station"
+            },
+            {
+                id: 3,
+                name: "Rapido - Neha Patel",
+                type: "Bike Taxi",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Rapido_logo.svg",
+                price: 180,
+                eta: "7 min",
+                distance: "2.8 km",
+                carType: "Bajaj Pulsar",
+                capacity: 4,
+                features: ["Quickest", "Economical"],
+                multiplier: 0.95,
+                pickup: "Gandhipuram",
+                drop: "Peelamedu"
+            },
+            {
+                id: 4,
+                name: "Ola - Suresh Reddy",
+                type: "Standard Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Ola_Cabs_logo.svg",
+                price: 170,
+                eta: "5 min",
+                distance: "3 km",
+                carType: "Hyundai i20",
+                capacity: 1,
+                features: ["AC", "Standard"],
+                multiplier: 0.90,
+                pickup: "Peelamedu",
+                drop: "RS Puram"
+            },
+            {
+                id: 5,
+                name: "Uber - Kavita Sharma",
+                type: "Premium Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/c/cc/Uber_logo_2018.svg",
+                price: 160,
+                eta: "5 min",
+                distance: "3 km",
+                carType: "Toyota Camry",
+                capacity: 3,
+                features: ["AC", "Premium"],
+                multiplier: 0.92,
+                pickup: "Coimbatore Central",
+                drop: "Peelamedu"
+            },
+            {
+                id: 6,
+                name: "Rapido - Vijay Gupta",
+                type: "Bike Taxi",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Rapido_logo.svg",
+                price: 190,
+                eta: "7 min",
+                distance: "3 km",
+                carType: "Bajaj Pulsar",
+                capacity: 2,
+                features: ["Quickest", "Economical"],
+                multiplier: 0.95,
+                pickup: "RS Puram",
+                drop: "Peelamedu"
+            },
+            {
+                id: 7,
+                name: "Ola - Ravi Kumar",
+                type: "Standard Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Ola_Cabs_logo.svg",
+                price: 150,
+                eta: "5 min",
+                distance: "3 km",
+                carType: "Hyundai i20",
+                capacity: 3,
+                features: ["AC", "Standard"],
+                multiplier: 0.90,
+                pickup: "Coimbatore Central",
+                drop: "Peelamedu"
+            },
+            {
+                id: 8,
+                name: "Uber - Anjali Rao",
+                type: "Premium Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/c/cc/Uber_logo_2018.svg",
+                price: 210,
+                eta: "8 min",
+                distance: "3.5 km",
+                carType: "Toyota Camry",
+                capacity: 2,
+                features: ["AC", "Premium"],
+                multiplier: 0.92,
+                pickup: "Gandhipuram",
+                drop: "Coimbatore Railway Station"
+            },
+            {
+                id: 9,
+                name: "Rapido - Prakash",
+                type: "Bike Taxi",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Rapido_logo.svg",
+                price: 180,
+                eta: "7 min",
+                distance: "3 km",
+                carType: "Bajaj Pulsar",
+                capacity: 4,
+                features: ["Quickest", "Economical"],
+                multiplier: 0.95,
+                pickup: "Coimbatore Central",
+                drop: "Peelamedu"
+            },
+            {
+                id: 10,
+                name: "Ola - Sneha Kapoor",
+                type: "Standard Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Ola_Cabs_logo.svg",
+                price: 200,
+                eta: "7 min",
+                distance: "3.2 km",
+                carType: "Hyundai i20",
+                capacity: 3,
+                features: ["AC", "Standard"],
+                multiplier: 0.90,
+                pickup: "RS Puram",
+                drop: "Coimbatore Central"
+            },
+            {
+                id: 11,
+                name: "Uber - Manoj Verma",
+                type: "Premium Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/c/cc/Uber_logo_2018.svg",
+                price: 170,
+                eta: "5 min",
+                distance: "3 km",
+                carType: "Toyota Camry",
+                capacity: 2,
+                features: ["AC", "Premium"],
+                multiplier: 0.92,
+                pickup: "Peelamedu",
+                drop: "RS Puram"
+            },
+            {
+                id: 12,
+                name: "Rapido - Sonal Singh",
+                type: "Bike Taxi",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Rapido_logo.svg",
+                price: 220,
+                eta: "8 min",
+                distance: "3.5 km",
+                carType: "Bajaj Pulsar",
+                capacity: 1,
+                features: ["Quickest", "Economical"],
+                multiplier: 0.95,
+                pickup: "Gandhipuram",
+                drop: "Coimbatore Railway Station"
+            },
+            {
+                id: 13,
+                name: "Ola - Rohan Gupta",
+                type: "Standard Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Ola_Cabs_logo.svg",
+                price: 160,
+                eta: "5 min",
+                distance: "3 km",
+                carType: "Hyundai i20",
+                capacity: 3,
+                features: ["AC", "Standard"],
+                multiplier: 0.90,
+                pickup: "Coimbatore Central",
+                drop: "Peelamedu"
+            },
+            {
+                id: 14,
+                name: "Uber - Preeti Sharma",
+                type: "Premium Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/c/cc/Uber_logo_2018.svg",
+                price: 180,
+                eta: "7 min",
+                distance: "3.2 km",
+                carType: "Toyota Camry",
+                capacity: 2,
+                features: ["AC", "Premium"],
+                multiplier: 0.92,
+                pickup: "RS Puram",
+                drop: "Coimbatore"
+            },
+            {
+                id: 15,
+                name: "Rapido - Arjun Desai",
+                type: "Bike Taxi",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Rapido_logo.svg",
+                price: 200,
+                eta: "7 min",
+                distance: "3 km",
+                carType: "Bajaj Pulsar",
+                capacity: 4,
+                features: ["Quickest", "Economical"],
+                multiplier: 0.95,
+                pickup: "Peelamedu",
+                drop: "Coimbatore Railway Station"
+            },
+            {
+                id: 16,
+                name: "Ola - Divya Patel",
+                type: "Standard Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Ola_Cabs_logo.svg",
+                price: 190,
+                eta: "7 min",
+                distance: "3.2 km",
+                carType: "Hyundai i20",
+                capacity: 3,
+                features: ["AC", "Standard"],
+                multiplier: 0.90,
+                pickup: "Coimbatore Central",
+                drop: "RS Puram"
+            },
+            {
+                id: 17,
+                name: "Uber - Tarun Kumar",
+                type: "Premium Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/c/cc/Uber_logo_2018.svg",
+                price: 210,
+                eta: "8 min",
+                distance: "3.5 km",
+                carType: "Toyota Camry",
+                capacity: 2,
+                features: ["AC", "Premium"],
+                multiplier: 0.92,
+                pickup: "Gandhipuram",
+                drop: "Peelamedu"
+            },
+            {
+                id: 18,
+                name: "Rapido - Nisha Singh",
+                type: "Bike Taxi",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Rapido_logo.svg",
+                price: 180,
+                eta: "7 min",
+                distance: "3 km",
+                carType: "Bajaj Pulsar",
+                capacity: 1,
+                features: ["Quickest", "Economical"],
+                multiplier: 0.95,
+                pickup: "RS Puram",
+                drop: "Coimbatore Railway Station"
+            },
+            {
+                id: 19,
+                name: "Ola - Akash Verma",
+                type: "Standard Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Ola_Cabs_logo.svg",
+                price: 170,
+                eta: "5 min",
+                distance: "3 km",
+                carType: "Hyundai i20",
+                capacity: 3,
+                features: ["AC", "Standard"],
+                multiplier: 0.90,
+                pickup: "Coimbatore Central",
+                drop: "Peelamedu"
+            },
+            {
+                id: 20,
+                name: "Uber - Ritu Sharma",
+                type: "Premium Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/c/cc/Uber_logo_2018.svg",
+                price: 160,
+                eta: "5 min",
+                distance: "3 km",
+                carType: "Toyota Camry",
+                capacity: 2,
+                features: ["AC", "Premium"],
+                multiplier: 0.92,
+                pickup: "Gandhipuram",
+                drop: "RS Puram"
+            },
+            {
+                id: 21,
+                name: "Ola - Pooja Mehta",
+                type: "Standard Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Ola_Cabs_logo.svg",
+                price: 175,
+                eta: "5 min",
+                distance: "3 km",
+                carType: "Hyundai i20",
+                capacity: 3,
+                features: ["AC", "Standard"],
+                multiplier: 0.90,
+                pickup: "Coimbatore",
+                drop: "Peelamedu"
+            },
+            {
+                id: 22,
+                name: "Uber - Sanjay Patel",
+                type: "Premium Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/c/cc/Uber_logo_2018.svg",
+                price: 205,
+                eta: "8 min",
+                distance: "3.5 km",
+                carType: "Toyota Camry",
+                capacity: 2,
+                features: ["AC", "Premium"],
+                multiplier: 0.92,
+                pickup: "RS Puram",
+                drop: "Coimbatore Railway Station"
+            },
+            {
+                id: 23,
+                name: "Rapido - Meera Jain",
+                type: "Bike Taxi",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Rapido_logo.svg",
+                price: 185,
+                eta: "7 min",
+                distance: "3 km",
+                carType: "Bajaj Pulsar",
+                capacity: 4,
+                features: ["Quickest", "Economical"],
+                multiplier: 0.95,
+                pickup: "Gandhipuram",
+                drop: "Peelamedu"
+            },
+            {
+                id: 24,
+                name: "Ola - Arvind Rao",
+                type: "Standard Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Ola_Cabs_logo.svg",
+                price: 165,
+                eta: "5 min",
+                distance: "3 km",
+                carType: "Hyundai i20",
+                capacity: 1,
+                features: ["AC", "Standard"],
+                multiplier: 0.90,
+                pickup: "Peelamedu",
+                drop: "RS Puram"
+            },
+            {
+                id: 25,
+                name: "Uber - Sunita Desai",
+                type: "Premium Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/c/cc/Uber_logo_2018.svg",
+                price: 155,
+                eta: "5 min",
+                distance: "3 km",
+                carType: "Toyota Camry",
+                capacity: 3,
+                features: ["AC", "Premium"],
+                multiplier: 0.92,
+                pickup: "Coimbatore",
+                drop: "Peelamedu"
+            },
+            {
+                id: 26,
+                name: "Rapido - Rohit Shah",
+                type: "Bike Taxi",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Rapido_logo.svg",
+                price: 195,
+                eta: "7 min",
+                distance: "3.2 km",
+                carType: "Bajaj Pulsar",
+                capacity: 2,
+                features: ["Quickest", "Economical"],
+                multiplier: 0.95,
+                pickup: "RS Puram",
+                drop: "Coimbatore Central"
+            },
+            {
+                id: 27,
+                name: "Ola - Leena Gupta",
+                type: "Standard Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Ola_Cabs_logo.svg",
+                price: 175,
+                eta: "5 min",
+                distance: "3 km",
+                carType: "Hyundai i20",
+                capacity: 4,
+                features: ["AC", "Standard"],
+                multiplier: 0.90,
+                pickup: "Coimbatore Central",
+                drop: "Peelamedu"
+            },
+            {
+                id: 28,
+                name: "Uber - Manoj Reddy",
+                type: "Premium Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/c/cc/Uber_logo_2018.svg",
+                price: 215,
+                eta: "8 min",
+                distance: "3.5 km",
+                carType: "Toyota Camry",
+                capacity: 2,
+                features: ["AC", "Premium"],
+                multiplier: 0.92,
+                pickup: "Gandhipuram",
+                drop: "Coimbatore Railway Station"
+            },
+            {
+                id: 29,
+                name: "Rapido - Priya Nair",
+                type: "Bike Taxi",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Rapido_logo.svg",
+                price: 185,
+                eta: "7 min",
+                distance: "3 km",
+                carType: "Bajaj Pulsar",
+                capacity: 3,
+                features: ["Quickest", "Economical"],
+                multiplier: 0.95,
+                pickup: "Peelamedu",
+                drop: "RS Puram"
+            },
+            {
+                id: 30,
+                name: "Ola - Anil Kumar",
+                type: "Standard Sedan",
+                logo: "https://upload.wikimedia.org/wikipedia/commons/3/3a/Ola_Cabs_logo.svg",
+                price: 165,
+                eta: "5 min",
+                distance: "3 km",
+                carType: "Hyundai i20",
+                capacity: 2,
+                features: ["AC", "Standard"],
+                multiplier: 0.90,
+                pickup: "Coimbatore",
+                drop: "Peelamedu"
+            }
+        ];
+
+        // DOM elements
+        const rideCards = document.getElementById('rideCards');
+        const searchButton = document.getElementById('searchButton');
+        const pickupInput = document.getElementById('pickupInput');
+        const dropInput = document.getElementById('dropInput');
+        const filterButtons = document.querySelectorAll('.filter-button');
+        const resultCount = document.querySelector('.result-count');
+
+        // Function to update the map background using dummy coordinates (replace with real geocoding as needed)
+        function updateMap(pickup, drop) {
+            // Dummy coordinate mapping for demonstration
+            const coordinates = {
+                "coimbatore central": { lat: 11.0168, lng: 76.9558 },
+                "peelamedu": { lat: 11.0227, lng: 76.9653 },
+                "rs puram": { lat: 11.0186, lng: 76.9719 },
+                "gandhipuram": { lat: 11.0163, lng: 76.9578 }
+            };
+
+            const pickupCoord = coordinates[pickup.toLowerCase()] || { lat: 11.0168, lng: 76.9558 };
+            const dropCoord = coordinates[drop.toLowerCase()] || { lat: 11.0227, lng: 76.9653 };
+
+            // Use the midpoint between pickup and drop as the center of the map
+            const centerLat = (pickupCoord.lat + dropCoord.lat) / 2;
+            const centerLng = (pickupCoord.lng + dropCoord.lng) / 2;
+
+            // Build a Google Static Maps URL (replace YOUR_API_KEY with an actual API key)
+            const mapUrl = `https://maps.googleapis.com/maps/api/staticmap?center=${centerLat},${centerLng}&zoom=14&size=1200x300&maptype=roadmap&markers=color:green%7Clabel:P%7C${pickupCoord.lat},${pickupCoord.lng}&markers=color:red%7Clabel:D%7C${dropCoord.lat},${dropCoord.lng}&key=YOUR_API_KEY`;
+
+            document.querySelector('.map-container').style.backgroundImage = `url('${mapUrl}')`;
+        }
+
+        // Display ride cards
+        function displayRides(rides) {
+            if (rides.length === 0) {
+                rideCards.innerHTML = `
+                    <div class="empty-state">
+                        <img src="https://cdn-icons-png.flaticon.com/512/4076/4076478.png" alt="No rides">
+                        <h3>No rides available</h3>
+                        <p>Try adjusting your locations or filters</p>
+                    </div>
+                `;
+                resultCount.textContent = '0 options found';
+                return;
+            }
+            resultCount.textContent = `${rides.length} options found`;
+            rides.sort((a, b) => a.price - b.price);
+            const lowestPrice = rides[0].price;
+            rideCards.innerHTML = '';
+
+            rides.forEach(ride => {
+                const pricePercentage = (lowestPrice / ride.price) * 100;
+                const featureTags = ride.features.map(feature => {
+                    let icon = '';
+                    switch (feature) {
+                        case 'AC': icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"><path d="M22 11h-4.17l3.24-3.24-1.41-1.42L15 11h-2V9l4.66-4.66-1.42-1.41L13 6.17V2h-2v4.17L7.76 2.93 6.34 4.34 11 9v2H9L4.34 6.34 2.93 7.76 6.17 11H2v2h4.17l-3.24 3.24 1.41 1.42L9 13h2v2l-4.66 4.66 1.42 1.41L11 17.83V22h2v-4.17l3.24 3.24 1.42-1.41L13 15v-2h2l4.66 4.66 1.41-1.42L17.83 13H22z"/></svg>'; break;
+                        case 'WiFi': icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>'; break;
+                        case 'Premium': icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>'; break;
+                        case 'Charging': icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4zM11 20v-5.5H9L13 7v5.5h2L11 20z"/></svg>'; break;
+                        case 'EV': icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"><path d="M11 21h-1l1-7H7.5c-.88 0-.33-.75-.31-.78C8.48 10.94 10.42 7.54 13.01 3h1l-1 7h3.51c.4 0 .62.19.4.66C12.97 17.55 11 21 11 21z"/></svg>'; break;
+                        case 'Eco-friendly': icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"><path d="M6.05 8.05c-2.73 2.73-2.73 7.15-.02 9.88 1.47-3.4 4.09-6.24 7.36-7.93-2.77 2.34-4.71 5.61-5.39 9.32 2.6 1.23 5.8.78 7.95-1.37C19.43 14.47 20 4 20 4S9.53 4.57 6.05 8.05z"/></svg>'; break;
+                        case 'Quickest': icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99z"/></svg>'; break;
+                        case 'Economical': icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>'; break;
+                        case 'Standard': icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>'; break;
+                        default: icon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>';
+                    }
+                    return `
+                        <div class="feature-tag">
+                            ${icon} ${feature}
+                        </div>
+                    `;
+                }).join('');
+
+                const rideCard = document.createElement('div');
+                rideCard.className = 'ride-card';
+                rideCard.innerHTML = `
+                    <div class="ride-card-header">
+                        <div class="ride-info">
+                            <div class="ride-name">${ride.name}</div>
+                            <div class="ride-type">${ride.type} • ${ride.carType}</div>
+                        </div>
+                        <div class="eta">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            ${ride.eta}
+                        </div>
+                    </div>
+                    <div class="ride-card-body">
+                        <div class="ride-details">
+                            <div class="detail-item">
+                                <div class="detail-label">Price</div>
+                                <div class="detail-value price">₹${ride.price}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Distance</div>
+                                <div class="detail-value">${ride.distance}</div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Capacity</div>
+                                <div class="detail-value">${ride.capacity} <small>pax</small></div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-label">Match Score</div>
+                                <div class="detail-value">${Math.round(ride.multiplier * 100)}%</div>
+                            </div>
+                        </div>
+                        <div class="ride-features">
+                            ${featureTags}
+                        </div>
+                        <div class="price-comparison">
+                            <div class="price-bar" style="width: ${pricePercentage}%"></div>
+                        </div>
+                    </div>
+                    <div class="ride-card-footer">
+                        <button class="book-button" data-id="${ride.id}">
+                            Book Now
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 5L19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+                rideCards.appendChild(rideCard);
+            });
+
+            document.querySelectorAll('.book-button').forEach(button => {
+                button.addEventListener('click', function () {
+                    const rideId = this.getAttribute('data-id');
+                    bookRide(rideId);
+                });
+            });
+        }
+
+        // Simulate booking a ride
+        function bookRide(rideId) {
+            const ride = rideData.find(r => r.id == rideId);
+            if (ride) {
+                alert(`Booking confirmed with ${ride.name}!\n\nPrice: ₹${ride.price}\nETA: ${ride.eta}\nVehicle: ${ride.carType}`);
+            }
+        }
+
+        // Show loading state
+        function showLoading() {
+            rideCards.innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            `;
+        }
+
+        // Filter rides by type
+        function filterRides(type, data) {
+            if (type === 'All') return data;
+            const typeMap = {
+                'Economy': ['Standard Sedan'],
+                'Premium': ['Premium Sedan'],
+                'Bike': ['Bike Taxi'],
+                'Shared': ['Shared', 'Pool']
+            };
+            return data.filter(ride => typeMap[type].includes(ride.type));
+        }
+
+        // Filter rides by pickup and drop locations
+        function filterByLocation(pickup, drop, data) {
+            return data.filter(ride =>
+                ride.pickup.toLowerCase() === pickup.toLowerCase() &&
+                ride.drop.toLowerCase() === drop.toLowerCase()
+            );
+        }
+
+        async function init() {
+            // Initial data load is from the inline dataset. 
+            // In a production setup, this data should be fetched from the API.
+            // For maps, update the map background.
+            const pickup = pickupInput.value.trim();
+            const drop = dropInput.value.trim();
+            updateMap(pickup, drop);
+
+            let filteredData = filterByLocation(pickup, drop, rideData);
+            displayRides(filteredData);
+
+            searchButton.addEventListener('click', () => {
+                const pickup = pickupInput.value.trim();
+                const drop = dropInput.value.trim();
+
+                if (!pickup || !drop) {
+                    alert('Please enter both pickup and drop locations');
+                    return;
+                }
+
+                updateMap(pickup, drop);
+                showLoading();
+
+                setTimeout(() => {
+                    let filteredData = filterByLocation(pickup, drop, rideData);
+                    const activeFilter = document.querySelector('.filter-button.active').textContent;
+                    filteredData = filterRides(activeFilter, filteredData);
+                    displayRides(filteredData);
+                }, 1000);
+            });
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    const pickup = pickupInput.value.trim();
+                    const drop = dropInput.value.trim();
+                    let filteredData = filterByLocation(pickup, drop, rideData);
+                    filteredData = filterRides(button.textContent, filteredData);
+                    displayRides(filteredData);
+                });
+            });
+
+            setInterval(() => {
+                rideData.forEach(ride => {
+                    if (Math.random() > 0.7) {
+                        const etaChange = Math.floor(Math.random() * 3) - 1;
+                        let newEta = parseInt(ride.eta) + etaChange;
+                        newEta = Math.max(1, newEta);
+                        ride.eta = `${newEta} min`;
+                        const priceChange = Math.floor(Math.random() * 20) - 10;
+                        ride.price = Math.max(100, ride.price + priceChange);
+                    }
+                });
+                const pickup = pickupInput.value.trim();
+                const drop = dropInput.value.trim();
+                let filteredData = filterByLocation(pickup, drop, rideData);
+                const activeFilter = document.querySelector('.filter-button.active').textContent;
+                filteredData = filterRides(activeFilter, filteredData);
+                displayRides(filteredData);
+            }, 8000);
+        }
+
+        // Update map background image using dummy geocoding values.
+        function updateMap(pickup, drop) {
+            const coordinates = {
+                "coimbatore central": { lat: 11.0168, lng: 76.9558 },
+                "peelamedu": { lat: 11.0227, lng: 76.9653 },
+                "rs puram": { lat: 11.0186, lng: 76.9719 },
+                "gandhipuram": { lat: 11.0163, lng: 76.9578 }
+            };
+
+            const pickupCoord = coordinates[pickup.toLowerCase()] || { lat: 11.0168, lng: 76.9558 };
+            const dropCoord = coordinates[drop.toLowerCase()] || { lat: 11.0227, lng: 76.9653 };
+
+            const centerLat = (pickupCoord.lat + dropCoord.lat) / 2;
+            const centerLng = (pickupCoord.lng + dropCoord.lng) / 2;
+
+            const mapUrl = `https://maps.googleapis.com/maps/api/staticmap?center=${centerLat},${centerLng}&zoom=14&size=1200x300&maptype=roadmap&markers=color:green%7Clabel:P%7C${pickupCoord.lat},${pickupCoord.lng}&markers=color:red%7Clabel:D%7C${dropCoord.lat},${dropCoord.lng}&key=YOUR_API_KEY`;
+            document.querySelector('.map-container').style.backgroundImage = `url('${mapUrl}')`;
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

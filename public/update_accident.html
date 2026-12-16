@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/jpeg" href="images/smart_city.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>Update Accident Report</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 30px;
+      width: 100%;
+      max-width: 500px;
+      color: #fff;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 28px;
+      color: #fff;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin: 10px 0 5px;
+      font-size: 16px;
+      font-weight: 500;
+      text-align: left;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    input,
+    textarea {
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      margin-bottom: 15px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    button {
+      padding: 14px;
+      font-size: 16px;
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(168, 85, 247, 0.4);
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        margin: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="vertical-align: middle;"><path d="M7.76 16.24C6.67 15.16 6 13.66 6 12s.67-3.16 1.76-4.24l1.42 1.42C8.45 9.9 8 10.9 8 12c0 1.1.45 2.1 1.17 2.83l-1.41 1.41zm8.48 0C17.33 15.16 18 13.66 18 12s-.67-3.16-1.76-4.24l-1.42 1.42C15.55 9.9 16 10.9 16 12c0 1.1-.45 2.1-1.17 2.83l1.41 1.41zM12 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg> UPDATE ACCIDENT REPORT</h2>
+    <form id="updateAccidentForm">
+      <!-- Hidden field to store accident ID -->
+      <input type="hidden" id="accidentId" name="accidentId" />
+      
+      <label for="streetNumber">Street Number:</label>
+      <input type="text" id="streetNumber" name="streetNumber" placeholder="e.g., 101" required />
+
+      <label for="area">Area:</label>
+      <input type="text" id="area" name="area" placeholder="e.g., MG Road" required />
+
+      <label for="problem">Problem Description:</label>
+      <textarea id="problem" name="problem" rows="4" placeholder="Describe the accident details" required></textarea>
+
+      <button type="submit">Update Report</button>
+    </form>
+  </div>
+
+  <script>
+    // Utility function to get query parameter value by name
+    function getQueryParam(param) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(param);
+    }
+
+    // Load existing accident data into the form
+    async function loadAccidentData(id) {
+      try {
+        const response = await fetch(`/api/accidents/${id}`);
+        if (!response.ok) {
+          throw new Error("Could not fetch accident data");
+        }
+        const data = await response.json();
+        document.getElementById("accidentId").value = data._id;
+        document.getElementById("streetNumber").value = data.streetNumber;
+        document.getElementById("area").value = data.area;
+        document.getElementById("problem").value = data.problem;
+      } catch (error) {
+        console.error("Error loading accident data:", error);
+        alert("Error loading accident data.");
+      }
+    }
+
+    // Get the accident id from query parameters and load data if available
+    const accidentId = getQueryParam("id");
+    if (accidentId) {
+      loadAccidentData(accidentId);
+    }
+
+    // Handle form submission to update the accident report
+    document.getElementById("updateAccidentForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const id = document.getElementById("accidentId").value;
+      const streetNumber = document.getElementById("streetNumber").value;
+      const area = document.getElementById("area").value;
+      const problem = document.getElementById("problem").value;
+
+      try {
+        const response = await fetch(`/api/accidents/${id}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ streetNumber, area, problem })
+        });
+        const result = await response.json();
+        if (response.ok) {
+          alert("Accident report updated successfully!");
+          window.location.href = "/accidents"; // Redirect back to accidents page
+        } else {
+          alert("Error: " + result.error);
+        }
+      } catch (error) {
+        console.error("Error updating accident:", error);
+      }
+    });
+  </script>
+</body>
+</html>

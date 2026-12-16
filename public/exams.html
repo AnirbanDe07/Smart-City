@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/jpeg" href="images/smart_city.jpg" />
+    <title>Top Exams in India & Abroad</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="icons.js"></script>
+    <script src="header.js"></script>
+    <script src="footer.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            color: #fff;
+        }
+
+        #voice-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        button {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #a855f7, #ec4899, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 25px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(168, 85, 247, 0.3);
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.15);
+        }
+
+        .card h3 {
+            color: #fff;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0 0 15px 0;
+        }
+
+        .card p {
+            margin: 10px 0;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .card p strong {
+            color: #a855f7;
+        }
+
+        .foreign-icon {
+            color: #ef4444;
+            font-size: 18px;
+            margin-right: 8px;
+        }
+
+        #sort-button {
+            display: block;
+            margin: 0 auto 30px;
+        }
+
+        .card a {
+            color: #06b6d4;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .card a:hover {
+            color: #ec4899;
+            text-decoration: underline;
+        }
+
+        .bookmark-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .bookmark-icon:hover {
+            color: #fbbf24;
+            transform: scale(1.1);
+        }
+
+        .bookmark-icon.bookmarked {
+            color: #fbbf24;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-container"></div>
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"
+            style="vertical-align: middle;">
+            <path
+                d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+        </svg> TOP EXAMS IN INDIA & ABROAD</h1>
+    <button id="sort-button" onclick="sortByDifficulty()">Sort by Difficulty</button>
+    <div class="cards-container" id="cardsContainer"></div>
+    <div id="footer-container"></div>
+
+    <script>
+        const examData = [
+            {
+                "ExamName": "IIT JEE Advanced",
+                "LastApplicationDate": "2025-03-15",
+                "ExaminationDate": "2025-04-05",
+                "DifficultyLevel": "Very Hard",
+                "PreparationLink": "https://www.shiksha.com/engineering/jee-main-exam-preparation",
+                "QuestionBank": "https://jeeadv.ac.in/archive.html",
+                "Foreign": "NO",
+                "ResultAnnouncementDate": "2025-04-25"
+            },
+            {
+                "ExamName": "NEET",
+                "LastApplicationDate": "2025-03-20",
+                "ExaminationDate": "2025-04-10",
+                "DifficultyLevel": "Very Hard",
+                "PreparationLink": "https://www.neetprep.com/",
+                "QuestionBank": "https://www.neetprep.com/papers-test-series",
+                "Foreign": "NO",
+                "ResultAnnouncementDate": "2025-04-26"
+            },
+            {
+                "ExamName": "GATE",
+                "LastApplicationDate": "2025-03-25",
+                "ExaminationDate": "2025-04-15",
+                "DifficultyLevel": "Hard",
+                "PreparationLink": "https://gate.iitb.ac.in",
+                "QuestionBank": "https://gate2025.iitr.ac.in/mock-test-links.html",
+                "Foreign": "NO",
+                "ResultAnnouncementDate": "2025-04-27"
+            },
+            {
+                "ExamName": "CAT",
+                "LastApplicationDate": "2025-03-28",
+                "ExaminationDate": "2025-04-20",
+                "DifficultyLevel": "Hard",
+                "PreparationLink": "https://www.iimcat.ac.in",
+                "QuestionBank": "https://cracku.in/cat-previous-papers",
+                "Foreign": "NO",
+                "ResultAnnouncementDate": "2025-04-28"
+            },
+            {
+                "ExamName": "CLAT",
+                "LastApplicationDate": "2025-03-30",
+                "ExaminationDate": "2025-04-22",
+                "DifficultyLevel": "Easy",
+                "PreparationLink": "https://lawprep.in/clat-coaching-in-hyderabad/?gad_source=1",
+                "QuestionBank": "https://www.shiksha.com/law/clat-exam-mocktest",
+                "Foreign": "NO",
+                "ResultAnnouncementDate": "2025-04-29"
+            },
+            {
+                "ExamName": "UPSC Civil Services",
+                "LastApplicationDate": "2025-03-05",
+                "ExaminationDate": "2025-04-01",
+                "DifficultyLevel": "Very Hard",
+                "PreparationLink": "https://www.upsc.gov.in",
+                "QuestionBank": "https://upsc.gov.in/examinations/previous-question-papers",
+                "Foreign": "NO",
+                "ResultAnnouncementDate": "2025-04-20"
+            },
+            {
+                "ExamName": "IES/ISS Exam",
+                "LastApplicationDate": "2025-03-10",
+                "ExaminationDate": "2025-04-03",
+                "DifficultyLevel": "Hard",
+                "PreparationLink": "https://www.upsc.gov.in",
+                "QuestionBank": "https://testbook.com/upsc-ies-iss/previous-year-papers",
+                "Foreign": "NO",
+                "ResultAnnouncementDate": "2025-04-21"
+            },
+            {
+                "ExamName": "NDA",
+                "LastApplicationDate": "2025-03-12",
+                "ExaminationDate": "2025-04-05",
+                "DifficultyLevel": "Moderate",
+                "PreparationLink": "https://nda.nic.in",
+                "QuestionBank": "https://testbook.com/nda/test-series",
+                "Foreign": "NO",
+                "ResultAnnouncementDate": "2025-04-22"
+            },
+            {
+                "ExamName": "SAT",
+                "LastApplicationDate": "2025-03-18",
+                "ExaminationDate": "2025-04-11",
+                "DifficultyLevel": "Moderate",
+                "PreparationLink": "https://collegereadiness.collegeboard.org/sat",
+                "QuestionBank": "https://www.shiksha.com/studyabroad/exams/sat/sample-papers",
+                "Foreign": "YES",
+                "ResultAnnouncementDate": "2025-04-30"
+            },
+            {
+                "ExamName": "TOEFL",
+                "LastApplicationDate": "2025-03-20",
+                "ExaminationDate": "2025-04-13",
+                "DifficultyLevel": "Hard",
+                "PreparationLink": "https://www.ets.org/toefl",
+                "QuestionBank": "https://www.bestmytest.com/toefl/practice-test",
+                "Foreign": "YES",
+                "ResultAnnouncementDate": "2025-04-30"
+            },
+            {
+                "ExamName": "IELTS",
+                "LastApplicationDate": "2025-03-22",
+                "ExaminationDate": "2025-04-15",
+                "DifficultyLevel": "Moderate",
+                "PreparationLink": "https://www.ielts.org",
+                "QuestionBank": "https://ielts.org/take-a-test/preparation-resources/sample-test-questions",
+                "Foreign": "YES",
+                "ResultAnnouncementDate": "2025-04-30"
+            },
+            {
+                "ExamName": "LSAT",
+                "LastApplicationDate": "2025-03-24",
+                "ExaminationDate": "2025-04-17",
+                "DifficultyLevel": "Hard",
+                "PreparationLink": "https://www.lsac.org",
+                "QuestionBank": "https://www.examsnet.com/exams/lsat-india-practice-papers-online",
+                "Foreign": "YES",
+                "ResultAnnouncementDate": "2025-04-30"
+            },
+            {
+                "ExamName": "MCAT",
+                "LastApplicationDate": "2025-03-28",
+                "ExaminationDate": "2025-04-21",
+                "DifficultyLevel": "Very Hard",
+                "PreparationLink": "https://students-residents.aamc.org/mcat",
+                "QuestionBank": "https://www.kaptest.com/mcat/free/mcat-pop-quiz?srsltid=AfmBOoq8oAJTXjaHqX0Pqr-WAq7Zv0Z7XkhVKswS7qoGQrVoAEPKVQHJ",
+                "Foreign": "YES",
+                "ResultAnnouncementDate": "2025-04-30"
+            },
+            {
+                "ExamName": "GRE",
+                "LastApplicationDate": "2025-03-14",
+                "ExaminationDate": "2025-04-07",
+                "DifficultyLevel": "Moderate",
+                "PreparationLink": "https://www.ets.org/gre",
+                "QuestionBank": "https://www.shiksha.com/studyabroad/exams/gre/sample-papers",
+                "Foreign": "YES",
+                "ResultAnnouncementDate": "2025-04-30"
+            },
+            {
+                "ExamName": "GMAT",
+                "LastApplicationDate": "2025-03-16",
+                "ExaminationDate": "2025-04-09",
+                "DifficultyLevel": "Hard",
+                "PreparationLink": "https://www.mba.com/gmat",
+                "QuestionBank": "https://www.shiksha.com/studyabroad/exams/gmat/sample-papers",
+                "Foreign": "YES",
+                "ResultAnnouncementDate": "2025-04-30"
+            }
+        ];
+
+        function getExamIcon(foreign) {
+            return foreign === "YES" ? '<span class="foreign-icon" style="display: inline-flex; vertical-align: middle;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg></span>' : "";
+        }
+
+        function displayExams(data) {
+            const container = document.getElementById("cardsContainer");
+            container.innerHTML = "";
+            const bookmarks = JSON.parse(localStorage.getItem("bookmarkedExams")) || [];
+
+            data.forEach(exam => {
+                const isBookmarked = bookmarks.some(b => b.ExamName === exam.ExamName);
+                const card = document.createElement("div");
+                card.className = "card";
+                card.innerHTML = `
+                    <h3>${getExamIcon(exam.Foreign)} ${exam.ExamName}</h3>
+                    <p><strong>Last Application Date:</strong> ${exam.LastApplicationDate}</p>
+                    <p><strong>Examination Date:</strong> ${exam.ExaminationDate}</p>
+                    <p><strong>Result Announcement Date:</strong> ${exam.ResultAnnouncementDate}</p>
+                    <p><strong>Difficulty Level:</strong> ${exam.DifficultyLevel}</p>
+                    <p><a class="resource-link" href="${exam.PreparationLink}" target="_blank">Preparation Resources</a></p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function sortByDifficulty() {
+            // Assign numerical weights to difficulty levels
+            const difficultyWeights = {
+                "Easy": 1,
+                "Moderate": 2,
+                "Hard": 3,
+                "Very Hard": 4
+            };
+            examData.sort((a, b) => difficultyWeights[a.DifficultyLevel] - difficultyWeights[b.DifficultyLevel]);
+            displayExams(examData);
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            displayExams(examData);
+        });
+    </script>
+</body>
+
+</html>

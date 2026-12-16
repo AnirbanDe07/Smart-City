@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Public Transport Feedback</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="header.js"></script>
+    <link rel="icon" type="image/jpeg" href="images/smart_city.jpg" />
+    <script src="footer.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            color: #fff;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #06b6d4, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 40px 0 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .form-container {
+            max-width: 650px;
+            margin: 20px auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            margin-bottom: 51px;
+        }
+
+        #feedbackForm {
+            padding-right: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #06b6d4;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        input[type="text"]::placeholder,
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        select option {
+            background: #1a1a2e;
+            color: #fff;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        /* Updated Star Rating Styling */
+        .star-rating {
+            direction: rtl;
+            display: inline-flex;
+            font-size: 2.2rem;
+            margin-top: -10px;
+            margin-left: 15px;
+        }
+
+        .star-rating input {
+            display: none;
+        }
+
+        .star-rating label {
+            color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin: 0 3px;
+        }
+
+        .star-rating label:hover,
+        .star-rating label:hover~label {
+            color: #fbbf24;
+            transform: scale(1.2);
+            text-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+        }
+
+        .star-rating input:checked~label {
+            color: #fbbf24;
+            transform: scale(1.15);
+            text-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+        }
+
+        button {
+            background: linear-gradient(135deg, #06b6d4, #a855f7);
+            color: #fff;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+        }
+
+        .star {
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-container"></div>
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em" style="vertical-align: middle;"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg> PUBLIC TRANSPORT FEEDBACK</h1>
+    <div class="form-container">
+        <form id="feedbackForm">
+            <div class="form-group">
+                <label for="ticketid">Ticket ID:</label>
+                <input type="text" id="ticketid" name="ticketid" placeholder="Enter your ticket ID" required>
+            </div>
+            <div class="form-group">
+                <label for="vehicleType">Vehicle Type:</label>
+                <select id="vehicleType" name="vehicleType" required>
+                    <option value="">Select Vehicle Type</option>
+                    <option value="bus">Bus</option>
+                    <option value="train">Train</option>
+                    <option value="metro">Metro</option>
+                </select>
+            </div>
+            <div class="form-group star">
+                <label>Rating:</label>
+                <div class="star-rating">
+                    <input type="radio" id="star5" name="ratingStars" value="5"><label for="star5">&#9733;</label>
+                    <input type="radio" id="star4" name="ratingStars" value="4"><label for="star4">&#9733;</label>
+                    <input type="radio" id="star3" name="ratingStars" value="3"><label for="star3">&#9733;</label>
+                    <input type="radio" id="star2" name="ratingStars" value="2"><label for="star2">&#9733;</label>
+                    <input type="radio" id="star1" name="ratingStars" value="1"><label for="star1">&#9733;</label>
+                </div>
+                <input type="hidden" id="rating" name="rating" value="" required>
+            </div>
+            <div class="form-group">
+                <label for="description">Feedback Description:</label>
+                <textarea id="description" name="description" placeholder="Enter your feedback"></textarea>
+            </div>
+            <button type="submit">Submit Feedback</button>
+        </form>
+    </div>
+    <div id="footer-container"></div>
+
+    <script>
+        // Update hidden rating input when a star is selected
+        const ratingInputs = document.getElementsByName("ratingStars");
+        ratingInputs.forEach(input => {
+            input.addEventListener("change", function () {
+                document.getElementById("rating").value = this.value;
+            });
+        });
+
+        document.getElementById("feedbackForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            // Collect form data and trim spaces
+            const ticketid = document.getElementById("ticketid").value.trim();
+            const vehicleType = document.getElementById("vehicleType").value.trim();
+            const rating = document.getElementById("rating").value;
+            const description = document.getElementById("description").value.trim();
+
+            if (!rating) {
+                alert("Please select a rating using the stars.");
+                return;
+            }
+
+            // First, validate the ticket data against the existing dataset
+            try {
+                const validateResponse = await fetch(`https://smart-city-management-y28e.onrender.com/api/validateTicket?ticketid=${encodeURIComponent(ticketid)}&vehicleType=${encodeURIComponent(vehicleType)}`);
+                const validateData = await validateResponse.json();
+
+                if (!validateData.exists) {
+                    alert("Ticket details do not match our records. Please check your inputs.");
+                    return;
+                }
+            } catch (error) {
+                console.error("Error validating ticket:", error);
+                alert("Error validating ticket. Please try again later.");
+                return;
+            }
+
+            // Build payload to update feedback
+            const payload = {
+                rating, // backend will convert to number
+                description
+            };
+
+            try {
+                const updateResponse = await fetch(`https://smart-city-management-y28e.onrender.com/api/updateFeedback/${encodeURIComponent(ticketid)}`, {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const result = await updateResponse.json();
+                if (updateResponse.ok) {
+                    alert("Thank you for your feedback!");
+                    window.location.href = "/thank_you";
+                } else {
+                    alert("Error: " + result.error);
+                }
+            } catch (error) {
+                console.error("Error updating feedback:", error);
+                alert("Error updating feedback. Please try again.");
+            }
+        });
+    </script>
+</body>
+
+</html>

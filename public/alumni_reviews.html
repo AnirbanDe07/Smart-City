@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Institution Alumni Reviews</title>
+    <link rel="icon" type="image/jpeg" href="images/smart_city.jpg" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="header.js"></script>
+    <script src="footer.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            color: #fff;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 40px 0 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Compare Section Styles */
+        .compare-section {
+            max-width: 800px;
+            margin: 0 auto 30px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .compare-section h2 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .compare-form {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .compare-form input {
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            width: 40%;
+            min-width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .compare-form input:focus {
+            outline: none;
+            border-color: #a855f7;
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+        }
+
+        .compare-form input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .compare-form button {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .compare-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(168, 85, 247, 0.3);
+        }
+
+        .compare-results {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            text-align: left;
+        }
+
+        .compare-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .compare-card h3 {
+            margin-top: 0;
+            color: #a855f7;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .compare-card p {
+            margin: 8px 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .review-summary p {
+            margin: 6px 0;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        /* Institutions List Styles */
+        .institutions-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .institution-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .institution-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(168, 85, 247, 0.15);
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+
+        .institution-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .institution-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .institution-rank {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .reviews-section {
+            display: none;
+            margin-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+        }
+
+        .review-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 12px 0;
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+        }
+
+        .review-item p {
+            margin: 6px 0;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .toggle-btn {
+            font-size: 0.9rem;
+            color: #a855f7;
+            text-decoration: none;
+            cursor: pointer;
+            margin-top: 10px;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+
+        .toggle-btn:hover {
+            color: #ec4899;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header-container"></div>
+    <h1><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"
+            style="vertical-align: middle;">
+            <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z" />
+        </svg> INSTITUTIONS AND REVIEWS</h1>
+
+    <!-- Compare Section -->
+    <div class="compare-section" id="compareSection">
+        <h2>Compare Institutions</h2>
+        <div class="compare-form">
+            <input type="text" id="compareInst1" placeholder="Enter first institution name" />
+            <input type="text" id="compareInst2" placeholder="Enter second institution name" />
+            <button id="compareSubmit">Compare</button>
+        </div>
+        <div class="compare-results" id="compareResults">
+            <!-- Comparison results will be displayed here -->
+        </div>
+    </div>
+
+    <div class="institutions-list" id="institutionsList">
+        <!-- Institution items will be populated here -->
+    </div>
+    <div id="footer-container"></div>
+
+    <script>
+        let institutions = [];
+
+        // Fetch institutions with reviews from backend endpoint /api/allInstitutionReviews
+        async function fetchInstitutionsAndReviews() {
+            try {
+                const response = await fetch("https://smart-city-management-y28e.onrender.com/api/allInstitutionReviews");
+                const data = await response.json();
+                // console.log("Data received:", data);
+                if (!Array.isArray(data)) {
+                    throw new Error("Data is not an array");
+                }
+                institutions = data;
+                displayInstitutions(data);
+            } catch (error) {
+                console.error("Error fetching institutions/reviews:", error);
+                document.getElementById("institutionsList").innerHTML = "<p>Error loading data.</p>";
+            }
+        }
+
+        function displayInstitutions(institutions) {
+            const container = document.getElementById("institutionsList");
+            container.innerHTML = "";
+            institutions.forEach(inst => {
+                let reviewsHTML = "";
+                if (!inst.reviews || inst.reviews.length === 0) {
+                    reviewsHTML = "<p>No reviews available for this institution.</p>";
+                } else {
+                    reviewsHTML = inst.reviews.map(review => `
+            <div class="review-item">
+              <p><strong>${review.category} Review by ${review.reviewerName}</strong> (${new Date(review.reviewDate).toLocaleDateString()})</p>
+              <p>${review.reviewText}</p>
+              <p><strong>Rating:</strong> ${review.rating}/5</p>
+            </div>
+          `).join("");
+                }
+
+                const div = document.createElement("div");
+                div.className = "institution-item";
+                const reviewsId = "reviews-" + encodeURIComponent(inst.institution);
+
+                div.innerHTML = `
+          <div class="institution-header" onclick="toggleReviews('${reviewsId}')">
+            <span class="institution-name">${inst.institution}</span>
+            <span class="institution-rank">World Rank: ${inst.world_rank || "N/A"}</span>
+          </div>
+          <span class="toggle-btn" onclick="toggleReviews('${reviewsId}'); event.stopPropagation();">Show Reviews</span>
+          <div class="reviews-section" id="${reviewsId}">
+            ${reviewsHTML}
+          </div>
+        `;
+                container.appendChild(div);
+            });
+        }
+
+
+        function toggleReviews(reviewsId) {
+            const reviewsDiv = document.getElementById(reviewsId);
+            reviewsDiv.style.display = reviewsDiv.style.display === "block" ? "none" : "block";
+        }
+
+        // Compare functionality
+        document.getElementById("compareSubmit").addEventListener("click", () => {
+            const inst1Name = document.getElementById("compareInst1").value.trim().toLowerCase();
+            const inst2Name = document.getElementById("compareInst2").value.trim().toLowerCase();
+            if (!inst1Name || !inst2Name) {
+                alert("Please enter both institution names for comparison.");
+                return;
+            }
+            const inst1 = institutions.find(inst => inst.institution.toLowerCase() === inst1Name);
+            const inst2 = institutions.find(inst => inst.institution.toLowerCase() === inst2Name);
+
+            const resultsContainer = document.getElementById("compareResults");
+            resultsContainer.innerHTML = "";
+
+            if (!inst1 || !inst2) {
+                resultsContainer.innerHTML = "<p>One or both institutions not found.</p>";
+            } else {
+                const inst1ReviewsHTML = (inst1.reviews && inst1.reviews.length > 0)
+                    ? inst1.reviews.map(review => `<p><em>${review.category}:</em> ${review.reviewText} (${review.rating}/5)</p>`).join("")
+                    : "<p>No reviews available</p>";
+                const inst2ReviewsHTML = (inst2.reviews && inst2.reviews.length > 0)
+                    ? inst2.reviews.map(review => `<p><em>${review.category}:</em> ${review.reviewText} (${review.rating}/5)</p>`).join("")
+                    : "<p>No reviews available</p>";
+
+                const compareHTML = `
+          <div class="compare-card">
+            <h3>${inst1.institution}</h3>
+            <p><strong>World Rank:</strong> ${inst1.world_rank || "N/A"}</p>
+            <div class="review-summary">
+              <p><strong>Reviews:</strong></p>
+              ${inst1ReviewsHTML}
+            </div>
+          </div>
+          <div class="compare-card">
+            <h3>${inst2.institution}</h3>
+            <p><strong>World Rank:</strong> ${inst2.world_rank || "N/A"}</p>
+            <div class="review-summary">
+              <p><strong>Reviews:</strong></p>
+              ${inst2ReviewsHTML}
+            </div>
+          </div>
+        `;
+                resultsContainer.innerHTML = compareHTML;
+            }
+        });
+
+        fetchInstitutionsAndReviews();
+    </script>
+</body>
+
+</html>
